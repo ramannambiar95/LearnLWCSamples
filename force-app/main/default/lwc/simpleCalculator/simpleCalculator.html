@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="SimpleCalculator" icon-name="custom:custom14">
+        <lightning-layout multiple-rows="true" class="slds-m-around_medium">
+
+            <!-- Input fields -->
+            <lightning-layout-item padding="around-small">
+                <lightning-input type="number" label="First Number" value={firstNumber} onchange={handleFirstNumberChange}></lightning-input>
+            </lightning-layout-item>
+
+            <lightning-layout-item padding="around-small">
+                <lightning-input type="number" label="Second Number" value={secondNumber} onchange={handleSecondNumberChange}></lightning-input>
+            </lightning-layout-item>
+
+            <!-- Buttons -->
+            <lightning-layout-item padding="around-small">
+                <div class="slds-m-top_medium">
+                    <lightning-button label="Add" onclick={handleAdd}></lightning-button>
+                    <lightning-button label="Subtract" onclick={handleSubtract}></lightning-button>
+                    <lightning-button label="Multiply" onclick={handleMultiply}></lightning-button>
+                    <lightning-button label="Divide" onclick={handleDivide}></lightning-button>
+                </div>
+            </lightning-layout-item>
+
+            <!-- Current Result -->
+            <lightning-layout-item padding="around-small">
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-heading_medium">{resultMessage}</p>
+                </div>
+            </lightning-layout-item>
+
+            <!-- Toggle -->
+            <lightning-layout-item padding="around-small">
+                <lightning-input type="checkbox" label="Show Previous Results" onchange={handleShowPreviousResultToggle}></lightning-input>
+            </lightning-layout-item>
+
+            <!-- Previous Results -->
+            <lightning-layout-item padding="around-small">
+                <template if:true={showPreviousResultToggle}>
+                    <p class="slds-text-heading_medium">Previous Results:</p>
+                    <ul>
+                        <template iterator:it={previousResult}>
+                            <li key={it.value}>
+                                <lightning-formatted-text value={it.value}></lightning-formatted-text>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
+</template>

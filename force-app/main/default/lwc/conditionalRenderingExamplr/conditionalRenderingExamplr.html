@@ -1,0 +1,13 @@
+<template>
+    <lightning-input type="checkbox" label="Show/Hide Message" onchange={handleChange}></lightning-input>
+    <template if:true={isChecked}>
+        <p class="slds-p-top_small">You can see me now!</p>
+        <lightning-button label="Click Me" onclick={handleClick}></lightning-button>
+    </template> 
+    <template for:each={items} for:item="item">
+        <p key={item}>{item}</p>
+    </template>
+    <p>Below is the iterator example output:</p>
+    <template iterator:it={items}>
+        <p key={it.value.id}>{it.value}</p>
+</template>
